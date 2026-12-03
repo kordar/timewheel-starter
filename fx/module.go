@@ -341,7 +341,8 @@ func normalizeInstanceConfig(cfg InstanceConfig) InstanceConfig {
 	}
 	if cfg.Store == "gorm" {
 		if cfg.Table == "" {
-			cfg.Table = "timewheel_task"
+			// 按实例隔离表前缀，避免多实例共享同一组分表
+			cfg.Table = "timewheel_task_" + cfg.ID
 		}
 		if cfg.Shards <= 0 {
 			cfg.Shards = 8

@@ -63,7 +63,7 @@ func TestNormalizeDefaults(t *testing.T) {
 		t.Fatalf("expected default redis prefix, got %q", cfg.RedisPrefix)
 	}
 	cfg2 := normalizeInstanceConfig(InstanceConfig{ID: "y", Store: "gorm"})
-	if cfg2.Table != "timewheel_task" || cfg2.Shards != 8 {
+	if cfg2.Table != "timewheel_task_y" || cfg2.Shards != 8 {
 		t.Fatalf("unexpected gorm defaults: %+v", cfg2)
 	}
 }

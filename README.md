@@ -80,7 +80,9 @@ store = "memory"
 | `persist_timeout` | 单次持久化超时，默认 `3s` |
 | `store` | `""` / `memory` / `redis` / `gorm` |
 | `redis_id` / `redis_prefix` | Redis 后端；缺省前缀 `timewheel:<id>:` |
-| `mysql_id` / `table` / `shards` / `auto_migrate` | GORM 后端 |
+| `mysql_id` / `table` / `shards` / `auto_migrate` | GORM 后端；缺省表前缀 `timewheel_task_<id>` |
+
+> 同一 store 命名空间（前缀/表组）只能有一个调度写者；多副本需自行做选主/隔离，否则会重复触发。
 
 ## 相关模块
 
