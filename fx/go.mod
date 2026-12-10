@@ -6,9 +6,9 @@ require (
 	github.com/kordar/gocfg-load-module/fx/v2 v2.0.0
 	github.com/kordar/goframework-goredis v0.1.1
 	github.com/kordar/goframework-gorm-mysql v1.1.1
-	github.com/kordar/timewheel v0.1.0
-	github.com/kordar/timewheel-gorm v0.1.0
-	github.com/kordar/timewheel-redis v0.1.0
+	github.com/kordar/timewheel v0.1.1
+	github.com/kordar/timewheel-gorm v0.1.1
+	github.com/kordar/timewheel-redis v0.1.1
 	github.com/kordar/timewheel-starter v0.1.0
 	github.com/spf13/cast v1.10.0
 	go.uber.org/fx v1.24.0
@@ -30,5 +30,3 @@ require (
 	gorm.io/driver/mysql v1.5.7 // indirect
 	gorm.io/gorm v1.31.2 // indirect
 )
-
-replace github.com/kordar/timewheel-starter => ../
