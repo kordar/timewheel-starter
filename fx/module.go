@@ -115,10 +115,11 @@ func (m cfgModule) Load(data any) []fx.Option {
 type provideParams struct {
 	fx.In
 
-	LC           fx.Lifecycle
-	ModuleCfg    ModuleConfig
-	OnLoadedHook OnLoadedHook  `optional:"true"`
-	CallbackHook CallbackHook  `optional:"true"`
+	LC               fx.Lifecycle
+	ModuleCfg        ModuleConfig
+	OnLoadedHook     OnLoadedHook     `optional:"true"`
+	CallbackHook     CallbackHook     `optional:"true"`
+	ErrorHandlerHook ErrorHandlerHook `optional:"true"`
 }
 
 // Module 返回一个 fx.Option，按配置初始化并注册所有 timewheel 实例。
@@ -260,11 +261,16 @@ func provideTimeWheel(p provideParams, cfg InstanceConfig) (*timewheel.TimeWheel
 	if callback == nil && p.CallbackHook.Fn != nil {
 		callback = p.CallbackHook.Fn
 	}
+	errorHandler := p.ErrorHandlerHook.Fn
+	if errorHandler == nil {
+		errorHandler = defaultErrorHandler
+	}
 
 	opts := []timewheel.Option{
 		timewheel.WithInterval(cfg.Interval),
 		timewheel.WithSlots(cfg.Slots),
 		timewheel.WithLayers(cfg.Layers),
+		timewheel.WithErrorHandler(errorHandler),
 	}
 	if cfg.PersistTimeout > 0 {
 		opts = append(opts, timewheel.WithPersistTimeout(cfg.PersistTimeout))
@@ -278,6 +284,7 @@ func provideTimeWheel(p provideParams, cfg InstanceConfig) (*timewheel.TimeWheel
 
 	tw := timewheel.New(opts...)
 	timewheelstarter.Provide(cfg.ID, tw)
+	timewheelstarter.ProvideStore(cfg.ID, store)
 
 	onLoaded := p.ModuleCfg.OnLoaded
 	if onLoaded == nil && p.OnLoadedHook.Fn != nil {
@@ -410,4 +417,14 @@ func HasTimeWheelInstance(id string) bool {
 // GetTimeWheel 按 id 获取已初始化的 TimeWheel。
 func GetTimeWheel(id string) *timewheel.TimeWheel {
 	return timewheelstarter.Get(id)
+}
+
+// ListTimeWheelIDs 返回已初始化实例 id。
+func ListTimeWheelIDs() []string {
+	return timewheelstarter.IDs()
+}
+
+// GetTimeWheelStore 返回实例对应 Store（可能为 nil）。
+func GetTimeWheelStore(id string) timewheel.Store {
+	return timewheelstarter.GetStore(id)
 }

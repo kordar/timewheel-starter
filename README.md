@@ -41,7 +41,11 @@ type MyService struct {
 import timewheelstarter "github.com/kordar/timewheel-starter"
 
 tw := timewheelstarter.Get("sys")
+ids := timewheelstarter.IDs()
+store := timewheelstarter.GetStore("sys") // 可能为 nil；只读审计
 ```
+
+Fx 也可 `ProvideCallback` / `ProvideErrorHandler`（默认 slog 打持久化错误）。
 
 ## 配置
 
