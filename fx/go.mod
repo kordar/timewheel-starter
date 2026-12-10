@@ -7,9 +7,9 @@ require (
 	github.com/kordar/goframework-goredis v0.1.1
 	github.com/kordar/goframework-gorm-mysql v1.1.1
 	github.com/kordar/timewheel v0.1.1
-	github.com/kordar/timewheel-gorm v0.1.1
-	github.com/kordar/timewheel-redis v0.1.1
-	github.com/kordar/timewheel-starter v0.1.1
+	github.com/kordar/timewheel-gorm v0.1.2
+	github.com/kordar/timewheel-redis v0.1.2
+	github.com/kordar/timewheel-starter v0.1.2
 	github.com/spf13/cast v1.10.0
 	go.uber.org/fx v1.24.0
 )
